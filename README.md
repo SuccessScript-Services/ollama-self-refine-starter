@@ -13,7 +13,7 @@ The starter runs end to end, but its results are poor, slow and not reproducible
 | Pass rate on the 10 problems | ≥ 90% |
 | Rounds per problem | ≤ 3 |
 | Time for one full run | ≤ 4 minutes |
-| Reproducibility | two runs pass exactly the same problems |
+| Reproducibility | two runs in a row give the same result for every problem (pass or fail, and the round) |
 
 The model (`qwen2.5-coder:7b`), the problems and their tests stay unchanged.
 

@@ -160,9 +160,16 @@ FIELDS = ["timestamp_utc", "stage", "description", "model", "problems", "passed"
           "reproducible_with_previous_run"]
 
 
+def same_results(run_a, run_b):
+    """True if every problem passed or failed the same way, in the same round, in both runs."""
+    def outcome(run):
+        return [(r["id"], r["passed"], r["rounds"]) for r in run["rows"]]
+    return outcome(run_a) == outcome(run_b)
+
+
 def report(summary, stage, description, previous=None):
     """Append one row to the results CSV. Pass the previous run's summary to record
-    whether both runs passed exactly the same problems."""
+    whether both runs gave the same result for every problem (pass/fail and round)."""
     row = {
         "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
         "stage": stage,
@@ -178,8 +185,7 @@ def report(summary, stage, description, previous=None):
         "temperature": OPTIONS.get("temperature", ""),
         "seed": OPTIONS.get("seed", "none"),
         "reproducible_with_previous_run": ("" if previous is None else
-                                           "YES" if previous["passed_ids"] == summary["passed_ids"]
-                                           else "NO"),
+                                           "YES" if same_results(previous, summary) else "NO"),
     }
     new_file = not CSV_PATH.exists()
     with CSV_PATH.open("a", newline="") as handle:
