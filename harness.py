@@ -29,8 +29,8 @@ MAX_ROUNDS = 3
 TEST_TIMEOUT_S = 5
 CSV_PATH = ROOT / "final output 2.csv"
 
-OPTIONS = {"temperature": 0.8, "num_predict": 600}
-KEEP_ALIVE = 0
+OPTIONS = {"temperature": 0.0, "seed":42, "num_predict": 600}
+KEEP_ALIVE = "10m"
 
 SYSTEM = "You are a careful Python programmer. Reply with one Python code block containing the function."
 
@@ -56,7 +56,7 @@ def ask(prompt):
 
 def extract_code(text):
     """Return the code inside the first fenced block, or the whole reply."""
-    match = re.search(r"```(.*?)```", text, re.DOTALL)
+    match = re.search(r"```(?:python|py)?[\t]*\n(.*?)```",text,re.DOTALL)
     return match.group(1) if match else text
 
 
@@ -110,7 +110,7 @@ def first_prompt(problem):
 
 
 def repair_prompt(problem, code, error):
-    return first_prompt(problem) + "\nYour previous answer was wrong. Try again."
+    return (first_prompt(problem) + "\n\nYour previous answer failed the test: \n```python\n" + code + error + "\n Fix the function so the test pass.")
 
 
 def solve(problem):
