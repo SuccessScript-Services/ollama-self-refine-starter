@@ -27,7 +27,8 @@ The model (`qwen2.5-coder:7b`), the problems and their tests stay unchanged.
 ## Setup
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install requests ipykernel
+python3 -m venv .venv && .venv/bin/pip install requests ipykernel notebook
+bash scripts/start_notebook.sh
 ```
 
 Ollama must be running with `qwen2.5-coder:7b` pulled.
